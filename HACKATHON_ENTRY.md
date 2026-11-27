@@ -18,7 +18,7 @@ FlagPilot turns a short A/B-test brief into a reviewable feature-flag, metric, a
 
 ## Submission readiness
 
-The [official rules](https://www.wemakedevs.org/hackathons/flagsmith/rules) require a public GitHub repository, a README with setup steps and Flagsmith usage, and a short demo video. The README and video are prepared locally, but I could not find a FlagPilot/Flagsmith repository under the connected GitHub account. No source has been published and no entry has been submitted.
+The [official rules](https://www.wemakedevs.org/hackathons/flagsmith/rules) require a public GitHub repository, a README with setup steps and Flagsmith usage, and a short demo video. The README and video are prepared locally, and the source is now public at https://github.com/Apihpih96/flagpilot. No entry has been submitted yet.
 
 The AI Agents and Feature Flags track looks for a CLI, API, or MCP integration, useful time savings, human approval, and clear output. The current evidence supports the review-gated setup and demo; it does not show a live CLI apply or a measured experiment result.
 

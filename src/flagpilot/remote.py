@@ -50,7 +50,7 @@ def build_remote_plan(spec: dict[str, Any], project: str, environment: str) -> d
         raise ValueError("Supply the exact Flagsmith project name for the review plan")
     if environment != "Development":
         raise ValueError("This prototype only prepares a Development-environment plan")
-    event = spec.get("event", spec["metric"])
+    event = spec.get("event") or spec["metric"]
     allocation = spec.get("treatment_allocation_percent", 50)
     plan_body = {
         "mode": "REMOTE RESOURCE SETUP — not executed",

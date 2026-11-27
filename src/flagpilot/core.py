@@ -20,8 +20,12 @@ def validate_spec(spec: dict[str, Any]) -> None:
         raise ValueError("Missing required fields: " + ", ".join(missing))
     for key in ("feature_key", "metric"):
         value = spec[key]
-        if not isinstance(value, str) or not value.replace("_", "").isalnum():
+        if not isinstance(value, str) or not value or not value.replace("_", "").isalnum() or not value.isascii():
             raise ValueError(f"{key} must contain only letters, digits, and underscores")
+    if "event" in spec and spec["event"] is not None:
+        ev = spec["event"]
+        if not isinstance(ev, str) or not ev or not ev.replace("_", "").isalnum() or not ev.isascii():
+            raise ValueError("event must contain only letters, digits, and underscores")
     variation = spec["variation"]
     if not isinstance(variation, dict) or not variation.get("key") or not variation.get("value"):
         raise ValueError("variation requires a non-empty key and value")
@@ -30,7 +34,7 @@ def validate_spec(spec: dict[str, Any]) -> None:
     if variation["value"] == spec["control_value"]:
         raise ValueError("control and treatment values must differ")
     allocation = spec.get("treatment_allocation_percent", 50)
-    if not isinstance(allocation, int) or not 1 <= allocation <= 99:
+    if type(allocation) is not int or not 1 <= allocation <= 99:
         raise ValueError("treatment_allocation_percent must be an integer between 1 and 99")
     if spec.get("metric_direction", "up") not in ("up", "down"):
         raise ValueError("metric_direction must be 'up' or 'down'")
@@ -39,7 +43,7 @@ def validate_spec(spec: dict[str, Any]) -> None:
 def build_plan(spec: dict[str, Any]) -> dict[str, Any]:
     validate_spec(spec)
     allocation = spec.get("treatment_allocation_percent", 50)
-    event = spec.get("event", spec["metric"])
+    event = spec.get("event") or spec["metric"]
     body_metric = {
         "name": spec["metric"],
         "aggregation": "occurrence",
@@ -109,18 +113,18 @@ def simulate(spec: dict[str, Any], n: int = 300, seed: int = 17) -> dict[str, An
     if n < 20 or n > 10000:
         raise ValueError("n must be between 20 and 10000")
     rng = random.Random(seed)
-    treatment_n = round(n * spec.get("treatment_allocation_percent", 50) / 100)
+    treatment_n = max(1, min(n - 1, round(n * spec.get("treatment_allocation_percent", 50) / 100)))
     control_n = n - treatment_n
     rates = spec.get("demo_conversion_rates", {"control": 0.12, "treatment": 0.18})
     for key in ("control", "treatment"):
-        if key not in rates or not isinstance(rates[key], (int, float)) or not 0 <= rates[key] <= 1:
+        if key not in rates or isinstance(rates[key], bool) or not isinstance(rates[key], (int, float)) or not 0 <= rates[key] <= 1:
             raise ValueError("demo_conversion_rates must define control and treatment rates between 0 and 1")
     control = sum(rng.random() < rates["control"] for _ in range(control_n))
     treatment = sum(rng.random() < rates["treatment"] for _ in range(treatment_n))
     return {
         "mode": "SIMULATED — synthetic identities; no Flagsmith calls or real user data",
         "seed": seed,
-        "metric": spec.get("event", spec["metric"]),
+        "metric": spec.get("event") or spec["metric"],
         "control": {"identities": control_n, "conversions": control, "rate": round(control / control_n, 4)},
         "treatment": {"identities": treatment_n, "conversions": treatment, "rate": round(treatment / treatment_n, 4)},
         "interpretation": "Illustrative counts only. This small synthetic run is not a significance test or a product result.",
@@ -145,7 +149,7 @@ def live_config_status(env: dict[str, str] | None = None) -> dict[str, Any]:
 def make_sdk_example(spec: dict[str, Any]) -> str:
     """Create a text-only SDK integration example; it is not executed by this package."""
     validate_spec(spec)
-    event = spec.get("event", spec["metric"])
+    event = spec.get("event") or spec["metric"]
     key = spec["feature_key"]
     return (
         "// Example only — install @flagsmith/flagsmith 12.4.0+ and configure a test environment.\n"
