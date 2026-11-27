@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d25">
+<title>FlagPilot — experiment review demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0c151b;--panel:#132129;--panel2:#182a32;--line:#2b3d45;--ink:#f1f5ef;--muted:#a5b6b8;--mint:#89e0bb;--lime:#c8f26e;--amber:#f4c779;--blue:#84b8f2;--red:#ff9d89;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -20%,#24453d 0,transparent 38%),var(--bg);color:var(--ink);min-height:100vh}button{font:inherit;color:inherit}.wrap{width:min(1120px,100% - 36px);margin:auto;padding:24px 0 52px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.brand{display:flex;gap:11px;align-items:center;font-weight:760;letter-spacing:-.03em}.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,var(--lime),var(--mint));color:#10221c;font-weight:900}.mark svg{width:19px}.tag{font-size:12px;border:1px solid #38534c;color:var(--mint);padding:7px 10px;border-radius:999px;background:#13231e}.hero{display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:28px;margin:0 0 26px}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.055em;line-height:1.02;margin:12px 0 14px;max-width:700px}.hero p{color:var(--muted);line-height:1.6;margin:0;max-width:640px}.hero-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#1c302f,#152129);padding:18px}.hero-card small,.label{color:var(--muted);font-size:12px}.hero-card strong{display:block;font-size:19px;margin:7px 0 5px}.hero-card span{font-size:12px;color:var(--mint)}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}.steps,.main-card,.side-card{border:1px solid var(--line);border-radius:var(--radius);background:rgba(19,33,41,.94)}.steps{padding:16px;position:sticky;top:14px}.steps h2{font-size:13px;margin:2px 0 14px;color:var(--muted);font-weight:650}.step{display:flex;gap:11px;align-items:center;padding:12px 9px;border-radius:12px;color:#8fa2a5;font-size:13px}.step .num{width:25px;height:25px;display:grid;place-items:center;border:1px solid #40515a;border-radius:50%;font-size:11px}.step.active{background:#1d332f;color:var(--ink)}.step.active .num{border-color:var(--mint);background:var(--mint);color:#10211b;font-weight:800}.step.done{color:var(--mint)}.content{display:grid;gap:16px}.main-card{padding:clamp(18px,3vw,30px)}.card-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:22px}.card-head h2{font-size:21px;letter-spacing:-.03em;margin:5px 0 6px}.card-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.badge{padding:6px 9px;border-radius:999px;background:#26372f;color:var(--lime);font-size:11px;white-space:nowrap}.brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{padding:14px;border:1px solid var(--line);background:#101c22;border-radius:13px}.field .label{display:block;margin-bottom:7px}.field strong{font-size:14px;font-weight:650}.field .sub{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}.variants{display:grid;grid-template-columns:1fr 34px 1fr;gap:10px;align-items:center;margin-top:15px}.variant{padding:13px;border:1px solid #354a4d;border-radius:13px;background:#16272b}.variant .label{display:block;margin-bottom:6px}.variant strong{font-size:14px}.versus{text-align:center;color:#71868a;font-size:11px;font-weight:800}.review-box{margin-top:18px;padding:14px 15px;border:1px solid #604f34;background:#29251b;border-radius:13px;color:#e6d2ad;font-size:12px;line-height:1.5}.review-box strong{color:#ffe1a5}.actions{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}.button{border:0;border-radius:12px;padding:12px 16px;font-weight:750;cursor:pointer;transition:transform .15s,filter .15s}.button:hover{filter:brightness(1.08);transform:translateY(-1px)}.button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.primary{color:#10221b;background:linear-gradient(120deg,var(--lime),var(--mint))}.approve{background:var(--mint);color:#10221b}.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.fine{color:var(--muted);font-size:11px;line-height:1.45}.hidden{display:none!important}.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}.plan-item{border:1px solid var(--line);border-radius:13px;padding:14px;background:#101c22}.plan-item h3{font-size:12px;color:var(--muted);font-weight:650;margin:0 0 8px}.plan-item p{margin:0;font-size:13px;line-height:1.5}.code{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#bfe8d4;white-space:pre-wrap;overflow-wrap:anywhere}.banner{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;background:#182b25;border:1px solid #365c4a;border-radius:13px;color:#b6e9cb;font-size:12px;line-height:1.5;margin-top:15px}.banner b{color:#dcffe9}.results{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result-card{background:#101c22;border:1px solid var(--line);padding:16px;border-radius:14px}.result-card .topline{display:flex;justify-content:space-between;gap:8px;align-items:center}.variant-name{font-size:13px;font-weight:700}.pill{font-size:10px;border-radius:999px;padding:5px 8px;background:#23362f;color:var(--mint)}.metric{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:16px}.metric strong{color:var(--ink)}.bar{height:7px;background:#26353b;border-radius:20px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#69cdaa,#c8f26e)}.warning{border:1px solid #594a32;background:#28241b;color:#e8d1a6;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:13px}.live-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.live-input{display:grid;gap:7px;color:var(--muted);font-size:12px}.live-input input{width:100%;border:1px solid #40515a;border-radius:10px;background:#0c151b;color:var(--ink);padding:12px;font:13px ui-monospace,SFMono-Regular,Consolas,monospace}.live-consent{display:flex;gap:9px;align-items:flex-start;margin-top:12px;color:var(--muted);font-size:12px;line-height:1.5}.live-consent input{margin-top:2px;accent-color:#89e0bb}.live-status{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#101c22;color:var(--muted);font-size:12px;line-height:1.5;white-space:pre-wrap}.live-status[data-kind=success]{border-color:#365c4a;color:#b6e9cb}.live-status[data-kind=error]{border-color:#70483f;color:#ffb5a6}.foot{display:flex;justify-content:space-between;gap:16px;margin:20px 4px 0;color:#829699;font-size:11px;line-height:1.5}.foot span:last-child{text-align:right}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:760px){.wrap{width:min(100% - 24px,600px);padding-top:16px}.top{margin-bottom:25px}.hero{grid-template-columns:1fr;gap:16px;margin-bottom:19px}.hero-card{max-width:none}.layout{grid-template-columns:1fr;gap:12px}.steps{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:8px}.steps h2{display:none}.step{padding:8px 5px;justify-content:center;gap:6px;font-size:11px}.step .num{width:22px;height:22px;flex:none}.brief-grid{gap:8px}.field{padding:12px}.results{grid-template-columns:1fr 1fr}.foot{display:block}.foot span{display:block}.foot span:last-child{text-align:left;margin-top:6px}}
+@media(max-width:430px){.tag{font-size:10px;padding:6px 8px}.brand{font-size:14px}.card-head{display:block}.badge{display:inline-block;margin-top:12px}.brief-grid,.plan{grid-template-columns:1fr}.variants{grid-template-columns:1fr}.versus{padding:0}.results{grid-template-columns:1fr}.actions .button{width:100%}.actions .fine{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">F</div><span>FlagPilot</span></div><div class="tag">offline simulation · live test is opt-in</div></header>
+<section class="hero"><div><div class="eyebrow">Experiment workflow preview</div><h1>Make the test plan reviewable before it runs.</h1><p>FlagPilot turns a small experiment brief into a clear proposal and pauses for review. The walkthrough below stays simulated; a separate, explicit test can send only synthetic events to your Development environment.</p></div><div class="hero-card"><small>Demo scenario</small><strong>Checkout CTA wording</strong><span>one metric · two variants · synthetic users</span></div></section>
+<div class="layout">
+<aside class="steps" aria-label="Demo steps"><h2>WORKFLOW</h2><div class="step active" id="nav1"><span class="num">1</span><span>Review brief</span></div><div class="step" id="nav2"><span class="num">2</span><span>Human approval</span></div><div class="step" id="nav3"><span class="num">3</span><span>Simulated result</span></div></aside>
+<main class="content">
+<section class="main-card" id="briefPanel">
+<div class="card-head"><div><div class="eyebrow">Step 1 · inspect the proposal</div><h2>Experiment brief</h2><p>FlagPilot checks the proposed flag and metric before asking for approval.</p></div><span class="badge">DRAFT · not applied</span></div>
+<div class="brief-grid"><div class="field"><span class="label">Question</span><strong>Does clearer CTA copy increase review starts?</strong></div><div class="field"><span class="label">Success metric</span><strong><code>review_started</code></strong><span class="sub">Count only after a successful review start.</span></div></div>
+<div class="variants"><div class="variant"><span class="label">Control · A</span><strong>Start your review</strong></div><div class="versus">VS</div><div class="variant"><span class="label">Treatment · B</span><strong>Review in 2 minutes</strong></div></div>
+<div class="review-box"><strong>Human check:</strong> Confirm the metric matches the actual success action, the variant text is appropriate, and any eventual live test has approved audience, costs, and consent.</div>
+<div class="actions"><button class="button primary" id="reviewBtn">Generate review plan</button><span class="fine">No network calls. Nothing is sent or changed.</span></div>
+</section>
+<section class="main-card hidden" id="approvalPanel" aria-live="polite">
+<div class="card-head"><div><div class="eyebrow">Step 2 · explicit human gate</div><h2>Review before proceeding</h2><p>This is the complete local plan. Approval below only advances the simulation on this page.</p></div><span class="badge">WAITING FOR REVIEW</span></div>
+<div class="plan"><div class="plan-item"><h3>Proposed feature flag</h3><p><code>checkout_button_copy</code><br>String variations: A and B</p></div><div class="plan-item"><h3>Proposed metric</h3><p><code>review_started</code><br>Conversion event, same identity</p></div><div class="plan-item"><h3>Evaluation model</h3><p>Remote evaluation with a stable, synthetic demo identity.</p></div><div class="plan-item"><h3>Change preview</h3><p class="code">+ A: “Start your review”
++ B: “Review in 2 minutes”
++ Track: review_started
+! No resource creation in this demo</p></div></div>
+<div class="banner"><span aria-hidden="true">✓</span><div><b>Approval boundary is visible.</b> In a real workflow, a person should inspect the plan and approve any external mutation separately. This sample has no mutation or Flagsmith connection.</div></div>
+<div class="actions"><button class="button approve" id="approveBtn">Approve simulated run</button><button class="button ghost" id="backBtn">Back to brief</button><span class="fine">This button sends no events and has no external effect.</span></div>
+</section>
+<section class="main-card hidden" id="resultPanel" aria-live="polite">
+<div class="card-head"><div><div class="eyebrow">Step 3 · local-only output</div><h2>Simulated outcome</h2><p>Deterministic sample numbers for demonstrating the workflow—not collected user data.</p></div><span class="badge">SIMULATED · NOT REAL DATA</span></div>
+<div class="results"><div class="result-card"><div class="topline"><span class="variant-name">A · Start your review</span><span class="pill">CONTROL</span></div><div class="metric"><span>Synthetic conversions</span><strong>42 / 300</strong></div><div class="bar"><i style="width:42%"></i></div><div class="metric"><span>Illustrative rate</span><strong>14.0%</strong></div></div><div class="result-card"><div class="topline"><span class="variant-name">B · Review in 2 minutes</span><span class="pill">TREATMENT</span></div><div class="metric"><span>Synthetic conversions</span><strong>51 / 300</strong></div><div class="bar"><i style="width:51%"></i></div><div class="metric"><span>Illustrative rate</span><strong>17.0%</strong></div></div></div>
+<div class="warning"><strong>Do not interpret as a win.</strong> These fixed numbers are invented sample output. No statistical significance, real users, exposure, or conversion event is represented.</div>
+<div class="actions"><button class="button ghost" id="restartBtn">Restart demo</button><span class="fine">All data stays in this page session.</span></div>
+</section>
+<section class="main-card" id="livePanel" aria-labelledby="liveTitle">
+<div class="card-head"><div><div class="eyebrow">Optional · explicit live SDK test</div><h2 id="liveTitle">Development SDK test</h2><p>This separate path uses Flagsmith’s browser SDK. It never runs automatically and does not change flags or experiments.</p></div><span class="badge">SYNTHETIC ID ONLY</span></div>
+<div class="brief-grid">
+<div class="field"><span class="label">Development feature</span><strong><code>checkout_button_copy</code></strong><span class="sub">Experiment #360 was last verified Running in Development at 100% rollout, split 50/50 control/reassuring. Confirm it still shows Running before sending.</span></div>
+<div class="field"><span class="label">Conversion metric event</span><strong><code>review_started</code></strong><span class="sub">Exact event key for the Development metric.</span></div>
+</div>
+<div class="warning"><strong>Latest test:</strong> On 2026-11-21, the dashboard showed one synthetic identity enrolled in reassuring and one review_started conversion for experiment #360. This single-user instrumentation check is not evidence of a winning variation. Before any additional run, check the Development results first. Confirm the experiment is still Running in Development, then use only the client-side environment key copied from that Development environment. The key is used in memory for this page only and is not saved. The page cannot infer the key’s environment. Do not use a Production key or real identity.</div>
+<div class="live-grid" style="margin-top:14px">
+<label class="live-input" for="devKey"><span>Development client-side environment key</span><input id="devKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste Development key only"></label>
+<button class="button primary" id="runLiveBtn" type="button">Run synthetic exposure test</button>
+</div>
+<label class="live-consent"><input id="liveConfirm" type="checkbox"><span>I confirm this is the Development client-side key and approve sending one exposure for synthetic identity <code>fp_synth_checkout_001</code>.</span></label>
+<div class="actions"><button class="button ghost" id="conversionBtn" type="button" disabled>Record synthetic conversion</button><button class="button ghost" id="clearLiveBtn" type="button">Clear key and reset</button></div>
+<div class="live-status" id="liveStatus" role="status" aria-live="polite">Not connected. Nothing has been sent. The offline walkthrough above works without internet or a key.</div>
+<p class="fine" style="margin-top:12px">When explicitly started, this loads Flagsmith JavaScript SDK 12.4.0, identifies only the synthetic ID, evaluates the experiment flag to record exposure, and flushes events. The conversion button sends the exact metric event only when clicked after that run. Internet access is required. A successful capture validates instrumentation, not an A/B outcome.</p>
+</section>
+</main></div>
+<footer class="foot"><span>FlagPilot · offline walkthrough plus opt-in SDK test</span><span>Default path is local-only; only the confirmed Development synthetic test sends events.</span></footer>
+</div>
+<script>
+(() => {
+  const panels = [document.getElementById('briefPanel'), document.getElementById('approvalPanel'), document.getElementById('resultPanel')];
+  const nav = [document.getElementById('nav1'), document.getElementById('nav2'), document.getElementById('nav3')];
+  function show(index) {
+    panels.forEach((panel, i) => panel.classList.toggle('hidden', i !== index));
+    nav.forEach((item, i) => { item.classList.toggle('active', i === index); item.classList.toggle('done', i < index); });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  document.getElementById('reviewBtn').addEventListener('click', () => show(1));
+  document.getElementById('approveBtn').addEventListener('click', () => show(2));
+  document.getElementById('backBtn').addEventListener('click', () => show(0));
+  document.getElementById('restartBtn').addEventListener('click', () => show(0));
+
+  const keyInput = document.getElementById('devKey');
+  const consent = document.getElementById('liveConfirm');
+  const runButton = document.getElementById('runLiveBtn');
+  const conversionButton = document.getElementById('conversionBtn');
+  const clearButton = document.getElementById('clearLiveBtn');
+  const status = document.getElementById('liveStatus');
+  let sdk = null;
+  let identified = false;
+  // One attempt per page session; a timeout may still mean Flagsmith received the event.
+  let exposureAttempted = false;
+  let conversionAttempted = false;
+  const syntheticIdentity = 'fp_synth_checkout_001';
+  const flagKey = 'checkout_button_copy';
+  const metricEvent = 'review_started';
+
+  function setStatus(message, kind = '') {
+    status.textContent = message;
+    status.dataset.kind = kind;
+  }
+  function resetLive() {
+    sdk = null;
+    identified = false;
+    keyInput.value = '';
+    // Do not clear attempt guards: reset must not make an uncertain event safe to replay.
+    consent.checked = false;
+    conversionButton.disabled = true;
+    setStatus('Not connected. Nothing has been sent. The offline walkthrough above works without internet or a key.');
+  }
+  runButton.addEventListener('click', async () => {
+    if (exposureAttempted) {
+      setStatus('An exposure attempt already ran in this page session. Check Development results before trying again.', 'error');
+      return;
+    }
+    if (!consent.checked || !keyInput.value.trim()) {
+      setStatus('Confirm the Development key and enter it before running. No request was sent.', 'error');
+      return;
+    }
+    exposureAttempted = true;
+    runButton.disabled = true;
+    conversionButton.disabled = true;
+    setStatus('Loading the Flagsmith SDK and sending one synthetic exposure…');
+    const environmentID = keyInput.value.trim();
+    keyInput.value = '';
+    try {
+      const module = await import('https://esm.sh/@flagsmith/flagsmith@12.4.0');
+      sdk = module.default;
+      await sdk.init({ environmentID, enableEvents: true });
+      await sdk.identify(syntheticIdentity);
+      identified = true;
+      const flag = await sdk.getExperimentFlag(flagKey);
+      await sdk.flushEvents();
+      if (!flag || flag.value == null) throw new Error('The experiment returned no variation. Check the Development flag and rollout.');
+      setStatus(`Exposure sent for synthetic identity ${syntheticIdentity}. Variation: ${String(flag.value)}. Verify Production remains disabled in Flagsmith before and after this test.`, 'success');
+      conversionButton.disabled = false;
+    } catch (error) {
+      identified = false;
+      sdk = null;
+      setStatus(`Exposure attempt returned an error: ${error?.message || 'SDK initialization or event flush failed.'} The event may still have arrived; check Development results before retrying.`, 'error');
+    } finally {
+      // Leave disabled after any attempt; inspect Flagsmith before considering another run.
+      runButton.disabled = true;
+    }
+  });
+  conversionButton.addEventListener('click', async () => {
+    if (!identified || !sdk || conversionAttempted) return;
+    conversionAttempted = true;
+    conversionButton.disabled = true;
+    setStatus('Sending one synthetic conversion event…');
+    try {
+      sdk.trackEvent(metricEvent);
+      await sdk.flushEvents();
+      setStatus(`Synthetic conversion sent for ${syntheticIdentity} as ${metricEvent}. Check the Development experiment results; delivery can take a short time.`, 'success');
+    } catch (error) {
+      setStatus(`Conversion attempt returned an error: ${error?.message || 'event flush failed.'} The event may still have arrived; check Development results before any retry.`, 'error');
+      conversionButton.disabled = true;
+    }
+  });
+  clearButton.addEventListener('click', resetLive);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Checkout CTA copy test",
+  "feature_key": "checkout_button_copy",
+  "hypothesis": "A reassuring call to action increases review starts without changing the checkout flow.",
+  "control_value": "Start your review",
+  "variation": {"key": "reassuring", "value": "Review in 2 minutes"},
+  "metric": "review_started",
+  "event": "review_started",
+  "metric_direction": "up",
+  "treatment_allocation_percent": 50,
+  "demo_conversion_rates": {"control": 0.12, "treatment": 0.18}
+}
